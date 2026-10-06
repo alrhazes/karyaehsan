@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Proposal: Digital O&amp;M Field Response | Karya Ehsan Sdn Bhd</title>
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Michroma&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>tailwind.config={theme:{extend:{colors:{kesb:{blue:'#1B5FA8',navy:'#0C305C',page:'#F5F8FC',sky:'#E8F0FA'}},fontFamily:{sans:['Inter','sans-serif'],logo:['Michroma','sans-serif']}}}}</script>
+  <style>
+    html, body { margin: 0; height: 100%; background: #07182e; overflow: hidden; font-family: 'Inter', sans-serif; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    #stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+    #deck { width: 1280px; height: 720px; position: relative; flex-shrink: 0; transform-origin: center center; }
+    .slide { position: absolute; inset: 0; display: none; overflow: hidden; background: #fff; color: #334155; }
+    .slide.active { display: block; }
+    .slide-footer { position: absolute; left: 64px; right: 64px; bottom: 22px; display: flex; justify-content: space-between; font-size: 12px; color: #94a3b8; }
+    .slide.dark .slide-footer { color: rgba(255,255,255,.5); }
+    .eyebrow { font-size: 13px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #1B5FA8; }
+    .dark .eyebrow { color: #93c5fd; }
+    .controls { position: fixed; bottom: 16px; right: 16px; display: flex; gap: 8px; align-items: center; z-index: 10; }
+    .controls button { background: rgba(255,255,255,.12); color: #fff; border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer; font: 600 13px Inter, sans-serif; }
+    .controls button:hover { background: rgba(255,255,255,.22); }
+    .controls span { color: rgba(255,255,255,.7); font: 500 13px Inter, sans-serif; min-width: 56px; text-align: center; }
+    .phone { width: 250px; height: 500px; border-radius: 36px; background: #0f172a; padding: 10px; box-shadow: 0 25px 50px -12px rgba(12,48,92,.45); }
+    .phone-screen { width: 100%; height: 100%; border-radius: 28px; background: #F5F8FC; overflow: hidden; position: relative; font-size: 11px; }
+
+    @media print {
+      @page { size: 1280px 720px; margin: 0; }
+      html, body { height: auto; overflow: visible; background: #fff; }
+      #stage { position: static; display: block; }
+      #deck { transform: none !important; width: 1280px; height: auto; }
+      .slide { display: block !important; position: relative; width: 1280px; height: 720px; break-after: page; page-break-after: always; }
+      .controls { display: none; }
+    }
+  </style>
+</head>
+<body>
+<div id="stage">
+<div id="deck">
+
+  <!-- 1. Title -->
+  <section class="slide dark">
+    <img src="../assets/images/hero/hero-lattice.jpg" alt="" class="absolute inset-0 w-full h-full object-cover">
+    <div class="absolute inset-0 bg-gradient-to-r from-kesb-navy via-kesb-navy/90 to-kesb-navy/40"></div>
+    <div class="relative h-full flex flex-col justify-center px-16 max-w-[900px]">
+      <img src="../assets/images/logo/kesb-logo-horizontal.png" alt="KESB" class="h-14 w-fit bg-white rounded-md px-3 py-1.5 mb-10">
+      <p class="eyebrow mb-4">Proposal</p>
+      <h1 class="text-white text-[52px] font-extrabold leading-[1.1] mb-6">Digital O&amp;M Field Response &amp; Onsite Checklist Protocol</h1>
+      <p class="text-white/80 text-2xl mb-12">Faster response. Verified work. Client-ready reports.</p>
+      <div class="flex gap-10 text-white/70 text-sm">
+        <div><p class="text-white/50 uppercase tracking-wider text-xs mb-1">Prepared for</p><p class="text-white font-semibold">Karya Ehsan Sdn Bhd</p></div>
+        <div><p class="text-white/50 uppercase tracking-wider text-xs mb-1">Prepared by</p><p class="text-white font-semibold">[Your Company Name]</p></div>
+        <div><p class="text-white/50 uppercase tracking-wider text-xs mb-1">Date</p><p class="text-white font-semibold">September 2026</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Understanding KESB -->
+  <section class="slide bg-kesb-page">
+    <div class="grid grid-cols-[1fr_420px] h-full">
+      <div class="px-16 pt-16">
+        <p class="eyebrow mb-3">Understanding KESB</p>
+        <h2 class="text-4xl font-bold text-kesb-navy mb-10">A specialist in delivering the hardest sites</h2>
+        <div class="grid grid-cols-2 gap-5">
+          <div class="bg-white rounded-2xl p-6 border border-slate-200">
+            <p class="text-kesb-blue font-bold text-sm uppercase tracking-wide mb-2">NFP Licensee</p>
+            <p class="text-slate-600">Network Facility Provider licence awarded by the Government of Malaysia in 2021.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-6 border border-slate-200">
+            <p class="text-kesb-blue font-bold text-sm uppercase tracking-wide mb-2">End-to-End Delivery</p>
+            <p class="text-slate-600">Site acquisition, engineering, construction, fibre right of way and ongoing maintenance.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-6 border border-slate-200">
+            <p class="text-kesb-blue font-bold text-sm uppercase tracking-wide mb-2">Tier-1 Clients</p>
+            <p class="text-slate-600">Maxis, CelcomDigi, U Mobile, TM, Digital Nasional and state infrastructure agencies.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-6 border border-slate-200">
+            <p class="text-kesb-blue font-bold text-sm uppercase tracking-wide mb-2">Recurring Revenue</p>
+            <p class="text-slate-600">Tenancy and O&amp;M contracts that depend on reliable, provable service levels.</p>
+          </div>
+        </div>
+        <div class="mt-8 border-l-4 border-kesb-blue pl-5">
+          <p class="text-kesb-navy text-lg font-semibold">O&amp;M is where KESB earns recurring revenue &mdash; and where operators judge its reliability every day.</p>
+        </div>
+      </div>
+      <img src="../assets/images/stock/tower-construction.jpg" alt="" class="w-full h-full object-cover">
+    </div>
+    <div class="slide-footer"></div>
+  </section>
+
+  <!-- 3. Challenges -->
+  <section class="slide">
+    <div class="px-16 pt-16">
+      <p class="eyebrow mb-3">The Challenge</p>
+      <h2 class="text-4xl font-bold text-kesb-navy mb-10">How O&amp;M typically runs today</h2>
+      <div class="grid grid-cols-3 gap-5">
+        <div class="rounded-2xl p-6 bg-red-50 border border-red-100">
+          <p class="text-red-600 font-bold text-3xl mb-3">01</p>
+          <h3 class="text-kesb-navy font-bold text-lg mb-2">Faults reported by phone &amp; WhatsApp</h3>
+          <p class="text-slate-600 text-sm">No single queue. Tickets get missed, duplicated or forgotten between shifts.</p>
+        </div>
+        <div class="rounded-2xl p-6 bg-red-50 border border-red-100">
+          <p class="text-red-600 font-bold text-3xl mb-3">02</p>
+          <h3 class="text-kesb-navy font-bold text-lg mb-2">No hard proof of SLA</h3>
+          <p class="text-slate-600 text-sm">Response and restore times are reconstructed afterwards &mdash; hard to defend in disputes.</p>
+        </div>
+        <div class="rounded-2xl p-6 bg-red-50 border border-red-100">
+          <p class="text-red-600 font-bold text-3xl mb-3">03</p>
+          <h3 class="text-kesb-navy font-bold text-lg mb-2">Scattered site evidence</h3>
+          <p class="text-slate-600 text-sm">Photos and readings live in personal phones, chat groups and email threads.</p>
+        </div>
+        <div class="rounded-2xl p-6 bg-red-50 border border-red-100">
+          <p class="text-red-600 font-bold text-3xl mb-3">04</p>
+          <h3 class="text-kesb-navy font-bold text-lg mb-2">Skipped steps &amp; safety risk</h3>
+          <p class="text-slate-600 text-sm">Paper checklists can be ticked without checking. Work-at-height rules depend on memory.</p>
+        </div>
+        <div class="rounded-2xl p-6 bg-red-50 border border-red-100">
+          <p class="text-red-600 font-bold text-3xl mb-3">05</p>
+          <h3 class="text-kesb-navy font-bold text-lg mb-2">Theft &amp; defects found late</h3>
+          <p class="text-slate-600 text-sm">Battery, cable and fuel theft, or slow degradation, noticed only after an outage.</p>
+        </div>
+        <div class="rounded-2xl p-6 bg-red-50 border border-red-100">
+          <p class="text-red-600 font-bold text-3xl mb-3">06</p>
+          <h3 class="text-kesb-navy font-bold text-lg mb-2">Manual reporting</h3>
+          <p class="text-slate-600 text-sm">Reports compiled by hand delay client sign-off &mdash; and delay invoicing.</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"></div>
+  </section>
+
+  <!-- 4. Impact -->
+  <section class="slide dark bg-kesb-navy">
+    <div class="px-16 pt-16">
+      <p class="eyebrow mb-3">The Impact</p>
+      <h2 class="text-4xl font-bold text-white mb-12">What it costs the business</h2>
+      <div class="grid grid-cols-3 gap-6">
+        <div class="rounded-2xl p-8 bg-white/5 border border-white/10">
+          <p class="text-blue-300 font-bold uppercase tracking-wider text-sm mb-5">Operational</p>
+          <ul class="space-y-3 text-white/85">
+            <li>Repeat site visits</li>
+            <li>Defects missed until failure</li>
+            <li>Supervisors chasing updates</li>
+            <li>Knowledge locked in a few people</li>
+          </ul>
+        </div>
+        <div class="rounded-2xl p-8 bg-white/5 border border-white/10">
+          <p class="text-blue-300 font-bold uppercase tracking-wider text-sm mb-5">Commercial</p>
+          <ul class="space-y-3 text-white/85">
+            <li>SLA penalties with weak defence</li>
+            <li>Disputed or rejected reports</li>
+            <li>Slower sign-off and payment</li>
+            <li>Higher cost per site visit</li>
+          </ul>
+        </div>
+        <div class="rounded-2xl p-8 bg-white/5 border border-white/10">
+          <p class="text-blue-300 font-bold uppercase tracking-wider text-sm mb-5">Strategic</p>
+          <ul class="space-y-3 text-white/85">
+            <li>Harder to win contract renewals</li>
+            <li>No performance data for tenders</li>
+            <li>Safety incidents risk reputation</li>
+            <li>Difficult to scale site count</li>
+          </ul>
+        </div>
+      </div>
+      <p class="mt-12 text-2xl text-white font-semibold">Operators increasingly buy on <span class="text-blue-300">proof</span>, not promises.</p>
+    </div>
+    <div class="slide-footer"></div>
+  </section>
+
+  <!-- 5. Solution overview -->
+  <section class="slide bg-kesb-page">
+    <div class="px-16 pt-16">
+      <p class="eyebrow mb-3">The Solution</p>
+      <h2 class="text-4xl font-bold text-kesb-navy mb-3">One system for every site visit</h2>
+      <p class="text-lg text-slate-600 mb-12 max-w-3xl">A mobile-first O&amp;M platform with a structured onsite protocol &mdash; from fault ticket to signed client report.</p>
+      <div class="grid grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm">
+          <div class="w-14 h-14 rounded-xl bg-kesb-blue text-white flex items-center justify-center mb-6">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-kesb-navy mb-1">Field App</h3>
+          <p class="text-sm text-kesb-blue font-semibold mb-4">For technicians</p>
+          <ul class="space-y-2 text-slate-600 text-sm">
+            <li>Assigned tickets &amp; directions</li>
+            <li>GPS check-in at site</li>
+            <li>Guided checklists &amp; photos</li>
+            <li>Works offline</li>
+          </ul>
+        </div>
+        <div class="bg-kesb-navy rounded-2xl p-8 shadow-lg text-white">
+          <div class="w-14 h-14 rounded-xl bg-white text-kesb-navy flex items-center justify-center mb-6">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 14v-3M11 14V9M15 14v-5M8 21h8"/></svg>
+          </div>
+          <h3 class="text-xl font-bold mb-1">Control Dashboard</h3>
+          <p class="text-sm text-blue-300 font-semibold mb-4">For supervisors &amp; management</p>
+          <ul class="space-y-2 text-white/80 text-sm">
+            <li>Live ticket board &amp; dispatch</li>
+            <li>SLA tracking</li>
+            <li>Review &amp; approve visits</li>
+            <li>Site history &amp; trends</li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm">
+          <div class="w-14 h-14 rounded-xl bg-kesb-blue text-white flex items-center justify-center mb-6">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M9 15l2 2 4-4"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-kesb-navy mb-1">Client Reports</h3>
+          <p class="text-sm text-kesb-blue font-semibold mb-4">For operators</p>
+          <ul class="space-y-2 text-slate-600 text-sm">
+            <li>Auto-generated PDF per visit</li>
+            <li>Timestamped photo evidence</li>
+            <li>SLA summary per period</li>
+            <li>Optional read-only portal</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"></div>
+  </section>
+
+  <!-- 6. Workflow -->
+  <section class="slide">
+    <div class="px-16 pt-16">
+      <p class="eyebrow mb-3">Onsite Protocol</p>
+      <h2 class="text-4xl font-bold text-kesb-navy mb-3">Every visit follows the same enforced flow</h2>
+      <p class="text-lg text-slate-600 mb-14">Scheduled maintenance or 2am emergency &mdash; the protocol is identical and every step is recorded.</p>
+      <div class="relative">
+        <div class="absolute top-8 left-8 right-8 h-1 bg-slate-200"></div>
+        <div class="relative grid grid-cols-7 gap-3">
+          <div class="text-center"><div class="w-16 h-16 mx-auto rounded-full bg-kesb-blue text-white text-xl font-bold flex items-center justify-center mb-4 ring-8 ring-white">1</div><p class="font-bold text-kesb-navy mb-1">Ticket</p><p class="text-xs text-slate-500">Auto-scheduled PM or fault logged</p></div>
+          <div class="text-center"><div class="w-16 h-16 mx-auto rounded-full bg-kesb-blue text-white text-xl font-bold flex items-center justify-center mb-4 ring-8 ring-white">2</div><p class="font-bold text-kesb-navy mb-1">Assign</p><p class="text-xs text-slate-500">Technician dispatched, SLA clock starts</p></div>
+          <div class="text-center"><div class="w-16 h-16 mx-auto rounded-full bg-kesb-blue text-white text-xl font-bold flex items-center justify-center mb-4 ring-8 ring-white">3</div><p class="font-bold text-kesb-navy mb-1">Check-in</p><p class="text-xs text-slate-500">GPS geofence confirms arrival</p></div>
+          <div class="text-center"><div class="w-16 h-16 mx-auto rounded-full bg-amber-500 text-white text-xl font-bold flex items-center justify-center mb-4 ring-8 ring-white">4</div><p class="font-bold text-kesb-navy mb-1">Safety Gate</p><p class="text-xs text-slate-500">Must pass before work unlocks</p></div>
+          <div class="text-center"><div class="w-16 h-16 mx-auto rounded-full bg-kesb-blue text-white text-xl font-bold flex items-center justify-center mb-4 ring-8 ring-white">5</div><p class="font-bold text-kesb-navy mb-1">Checklist</p><p class="text-xs text-slate-500">Task items by visit type</p></div>
+          <div class="text-center"><div class="w-16 h-16 mx-auto rounded-full bg-kesb-blue text-white text-xl font-bold flex items-center justify-center mb-4 ring-8 ring-white">6</div><p class="font-bold text-kesb-navy mb-1">Close-out</p><p class="text-xs text-slate-500">Site clean, locked, final photos</p></div>
+          <div class="text-center"><div class="w-16 h-16 mx-auto rounded-full bg-emerald-600 text-white text-xl font-bold flex items-center justify-center mb-4 ring-8 ring-white">7</div><p class="font-bold text-kesb-navy mb-1">Sign-off</p><p class="text-xs text-slate-500">Supervisor approves, PDF sent</p></div>
+        </div>
+      </div>
+      <div class="mt-14 grid grid-cols-3 gap-5">
+        <div class="rounded-xl bg-kesb-sky p-5"><p class="font-semibold text-kesb-navy">Nothing skipped</p><p class="text-sm text-slate-600">Steps unlock in order &mdash; no ticking boxes from the car park.</p></div>
+        <div class="rounded-xl bg-amber-50 p-5"><p class="font-semibold text-kesb-navy">Safety first, enforced</p><p class="text-sm text-slate-600">Work at height cannot start without a passed safety gate.</p></div>
+        <div class="rounded-xl bg-emerald-50 p-5"><p class="font-semibold text-kesb-navy">Every step timestamped</p><p class="text-sm text-slate-600">A complete audit trail for SLA and client disputes.</p></div>
+      </div>
+    </div>
+    <div class="slide-footer"></div>
+  </section>
+
+  <!-- 7. Checklist types -->
+  <section class="slide bg-kesb-page">
+    <div class="px-16 pt-16">
+      <p class="eyebrow mb-3">Visit Types</p>
+      <h2 class="text-4xl font-bold text-kesb-navy mb-12">Five checklist types cover every O&amp;M scenario</h2>
+      <div class="grid grid-cols-5 gap-4">
+        <div class="bg-white rounded-2xl p-6 border-t-4 border-kesb-blue shadow-sm">
+          <p class="text-xs font-bold uppercase tracking-wider text-kesb-blue mb-3">Monthly / Quarterly</p>
+          <h3 class="text-lg font-bold text-kesb-navy mb-3">Preventive Maintenance</h3>
+          <p class="text-sm text-slate-600">Full scheduled inspection of structure, power, shelter and surroundings.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 border-t-4 border-indigo-500 shadow-sm">
+          <p class="text-xs font-bold uppercase tracking-wider text-indigo-500 mb-3">On demand</p>
+          <h3 class="text-lg font-bold text-kesb-navy mb-3">Corrective</h3>
+          <p class="text-sm text-slate-600">Fix a specific fault with a short, fault-specific checklist and before/after photos.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 border-t-4 border-red-500 shadow-sm">
+          <p class="text-xs font-bold uppercase tracking-wider text-red-500 mb-3">24/7</p>
+          <h3 class="text-lg font-bold text-kesb-navy mb-3">Emergency</h3>
+          <p class="text-sm text-slate-600">Power down, vandalism, storm damage. Minimal mandatory items &mdash; speed first.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 border-t-4 border-emerald-600 shadow-sm">
+          <p class="text-xs font-bold uppercase tracking-wider text-emerald-600 mb-3">Per request</p>
+          <h3 class="text-lg font-bold text-kesb-navy mb-3">Site Audit</h3>
+          <p class="text-sm text-slate-600">Detailed condition assessment &mdash; an existing KESB service, now standardised.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-6 border-t-4 border-amber-500 shadow-sm">
+          <p class="text-xs font-bold uppercase tracking-wider text-amber-600 mb-3">Scheduled</p>
+          <h3 class="text-lg font-bold text-kesb-navy mb-3">Fibre Route Patrol</h3>
+          <p class="text-sm text-slate-600">Route markers, joint closures, cable sag and third-party excavation checks.</p>
+        </div>
+      </div>
+      <div class="mt-10 rounded-2xl overflow-hidden h-[200px] relative">
+        <img src="../assets/images/stock/fiber-crew.jpg" alt="" class="w-full h-full object-cover">
+        <div class="absolute inset-0 bg-gradient-to-r from-kesb-navy/90 to-transparent flex items-center px-10">
+          <p class="text-white text-2xl font-semibold max-w-lg">Towers and fibre, managed in one place.</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"></div>
+  </section>
+
+  <!-- 8. Checklist sections -->
+  <section class="slide">
+    <div class="px-16 pt-14">
+      <p class="eyebrow mb-3">Sample Protocol</p>
+      <h2 class="text-4xl font-bold text-kesb-navy mb-8">Preventive maintenance checklist &mdash; tower site</h2>
+      <div class="grid grid-cols-4 gap-4">
+        <div class="rounded-2xl p-5 bg-amber-50 border-2 border-amber-400">
+          <p class="text-amber-600 font-bold text-xs uppercase tracking-wider mb-1">A &middot; Gate</p>
+          <h3 class="font-bold text-kesb-navy mb-3">Safety Check</h3>
+          <ul class="text-sm text-slate-600 space-y-1.5"><li>Permit to work approved</li><li>PPE &amp; harness inspected</li><li>Climbing cert valid (auto)</li><li>No lightning / heavy rain</li><li>Buddy present at height</li></ul>
+        </div>
+        <div class="rounded-2xl p-5 bg-kesb-page border border-slate-200">
+          <p class="text-kesb-blue font-bold text-xs uppercase tracking-wider mb-1">B</p>
+          <h3 class="font-bold text-kesb-navy mb-3">Access &amp; Security</h3>
+          <ul class="text-sm text-slate-600 space-y-1.5"><li>Gate, fence, padlock</li><li>Signs of intrusion</li><li>Battery / cable / fuel theft</li><li>Warning signage</li></ul>
+        </div>
+        <div class="rounded-2xl p-5 bg-kesb-page border border-slate-200">
+          <p class="text-kesb-blue font-bold text-xs uppercase tracking-wider mb-1">C</p>
+          <h3 class="font-bold text-kesb-navy mb-3">Structure &amp; Civil</h3>
+          <ul class="text-sm text-slate-600 space-y-1.5"><li>Bolts, corrosion, members</li><li>Foundation cracks, drainage</li><li>Earthing &amp; lightning rod</li><li>Aviation obstruction light</li></ul>
+        </div>
+        <div class="rounded-2xl p-5 bg-kesb-page border border-slate-200">
+          <p class="text-kesb-blue font-bold text-xs uppercase tracking-wider mb-1">D</p>
+          <h3 class="font-bold text-kesb-navy mb-3">Power System</h3>
+          <ul class="text-sm text-slate-600 space-y-1.5"><li>Electricity meter reading</li><li>Rectifier alarms</li><li>Battery voltage per bank</li><li>Genset fuel, hours, test run</li><li>Auto transfer switch test</li></ul>
+        </div>
+        <div class="rounded-2xl p-5 bg-kesb-page border border-slate-200">
+          <p class="text-kesb-blue font-bold text-xs uppercase tracking-wider mb-1">E</p>
+          <h3 class="font-bold text-kesb-navy mb-3">Shelter / Cabinet</h3>
+          <ul class="text-sm text-slate-600 space-y-1.5"><li>Aircon &amp; temperature</li><li>Door seal, pest check</li><li>Fire extinguisher expiry</li></ul>
+        </div>
+        <div class="rounded-2xl p-5 bg-kesb-page border border-slate-200">
+          <p class="text-kesb-blue font-bold text-xs uppercase tracking-wider mb-1">F &middot; Visual only</p>
+          <h3 class="font-bold text-kesb-navy mb-3">Antenna &amp; RF</h3>
+          <ul class="text-sm text-slate-600 space-y-1.5"><li>Mountings secure</li><li>Cable routing intact</li><li>Connector weatherproofing</li></ul>
+        </div>
+        <div class="rounded-2xl p-5 bg-kesb-page border border-slate-200">
+          <p class="text-kesb-blue font-bold text-xs uppercase tracking-wider mb-1">G</p>
+          <h3 class="font-bold text-kesb-navy mb-3">Fibre</h3>
+          <ul class="text-sm text-slate-600 space-y-1.5"><li>ODF tidy &amp; labelled</li><li>Joint closures sealed</li><li>No cable sag</li></ul>
+        </div>
+        <div class="rounded-2xl p-5 bg-kesb-page border border-slate-200">
+          <p class="text-kesb-blue font-bold text-xs uppercase tracking-wider mb-1">H</p>
+          <h3 class="font-bold text-kesb-navy mb-3">Landscape &amp; Close-out</h3>
+          <ul class="text-sm text-slate-600 space-y-1.5"><li>Grass cut, drains clear</li><li>Site clean &amp; locked</li><li>Final site photos</li></ul>
+        </div>
+      </div>
+      <p class="mt-5 text-sm text-slate-500">Illustrative template &mdash; final items configured to KESB and each operator's O&amp;M contract.</p>
+    </div>
+    <div class="slide-footer"></div>
+  </section>
+
+  <!-- 9. Smart items -->
+  <section class="slide bg-kesb-page">
+    <div class="grid grid-cols-2 gap-12 px-16 pt-16">
+      <div>
+        <p class="eyebrow mb-3">Smart Checklist Items</p>
+        <h2 class="text-4xl font-bold text-kesb-navy mb-8">Checklists that catch problems automatically</h2>
+        <div class="space-y-5">
+          <div class="flex gap-4"><div class="w-10 h-10 shrink-0 rounded-lg bg-kesb-blue text-white font-bold flex items-center justify-center">1</div><div><p class="font-bold text-kesb-navy">Right input for each item</p><p class="text-slate-600 text-sm">Pass / Fail / N/A, numeric readings, mandatory photos and notes.</p></div></div>
+          <div class="flex gap-4"><div class="w-10 h-10 shrink-0 rounded-lg bg-kesb-blue text-white font-bold flex items-center justify-center">2</div><div><p class="font-bold text-kesb-navy">Thresholds flag issues instantly</p><p class="text-slate-600 text-sm">Readings outside limits turn red on the spot &mdash; no judgement calls.</p></div></div>
+          <div class="flex gap-4"><div class="w-10 h-10 shrink-0 rounded-lg bg-kesb-blue text-white font-bold flex items-center justify-center">3</div><div><p class="font-bold text-kesb-navy">Failures create follow-up tickets</p><p class="text-slate-600 text-sm">Every defect becomes a tracked corrective job. Nothing gets lost.</p></div></div>
+          <div class="flex gap-4"><div class="w-10 h-10 shrink-0 rounded-lg bg-kesb-blue text-white font-bold flex items-center justify-center">4</div><div><p class="font-bold text-kesb-navy">Before &amp; after evidence</p><p class="text-slate-600 text-sm">Required for every repair, attached to the client report.</p></div></div>
+        </div>
+      </div>
+      <div class="flex flex-col gap-4 pt-10">
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+          <p class="text-xs text-slate-400 uppercase tracking-wider mb-2">D &middot; Power System</p>
+          <div class="flex items-center justify-between mb-3"><p class="font-semibold text-kesb-navy">Battery Bank 1 &mdash; float voltage</p><span class="text-xs text-slate-400">Min 48.0 V</span></div>
+          <div class="flex items-center gap-3">
+            <div class="flex-1 rounded-lg border-2 border-red-400 bg-red-50 px-4 py-3 text-2xl font-bold text-red-600">46.2 V</div>
+            <span class="px-3 py-2 rounded-lg bg-red-600 text-white text-sm font-bold">BELOW LIMIT</span>
+          </div>
+        </div>
+        <div class="flex justify-center"><svg class="w-6 h-6 text-slate-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 5v14M5 12l7 7 7-7"/></svg></div>
+        <div class="bg-kesb-navy rounded-2xl p-6 text-white shadow-lg">
+          <div class="flex items-center justify-between mb-2"><p class="text-xs uppercase tracking-wider text-blue-300 font-bold">Auto-created</p><span class="text-xs bg-amber-500 rounded px-2 py-0.5 font-semibold">Priority: High</span></div>
+          <p class="text-lg font-bold mb-1">Corrective ticket CT-0142</p>
+          <p class="text-white/70 text-sm">Replace / service Battery Bank 1 &middot; Site MLK-0231 &middot; Assigned to Power Team</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 flex items-center gap-4">
+          <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></svg></div>
+          <p class="text-sm text-slate-600">Supervisor notified &middot; defect logged in site history</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"></div>
+  </section>
+
+  <!-- 10. Field app mockup -->
+  <section class="slide">
+    <div class="grid grid-cols-[1fr_560px] h-full">
+      <div class="px-16 pt-16">
+        <p class="eyebrow mb-3">Built for the Field</p>
+        <h2 class="text-4xl font-bold text-kesb-navy mb-8">Evidence that holds up with operators</h2>
+        <div class="grid grid-cols-2 gap-4">
+          <div class="rounded-xl bg-kesb-page p-5"><p class="font-bold text-kesb-navy mb-1">GPS geofence check-in</p><p class="text-sm text-slate-600">Checklist opens only within range of the site.</p></div>
+          <div class="rounded-xl bg-kesb-page p-5"><p class="font-bold text-kesb-navy mb-1">In-app camera only</p><p class="text-sm text-slate-600">No uploads from gallery &mdash; no recycled photos.</p></div>
+          <div class="rounded-xl bg-kesb-page p-5"><p class="font-bold text-kesb-navy mb-1">Auto watermark</p><p class="text-sm text-slate-600">Time, GPS coordinates and site ID on every photo.</p></div>
+          <div class="rounded-xl bg-kesb-page p-5"><p class="font-bold text-kesb-navy mb-1">Time on site</p><p class="text-sm text-slate-600">Arrival and departure recorded automatically.</p></div>
+          <div class="rounded-xl bg-kesb-navy p-5 col-span-2 text-white"><p class="font-bold mb-1">Works offline</p><p class="text-sm text-white/75">Remote sites often have weak coverage. Everything is saved on the device and syncs when signal returns.</p></div>
+        </div>
+      </div>
+      <div class="bg-gradient-to-br from-kesb-sky to-kesb-page flex items-center justify-center gap-6">
+        <!-- Phone 1: checklist -->
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="bg-kesb-navy text-white px-4 pt-6 pb-4">
+              <p class="text-[10px] text-blue-300 font-semibold">PM-2026-0918 &middot; MLK-0231</p>
+              <p class="text-sm font-bold">Preventive Maintenance</p>
+              <div class="mt-3 h-1.5 rounded bg-white/20"><div class="h-full w-3/5 rounded bg-emerald-400"></div></div>
+              <p class="text-[10px] text-white/60 mt-1">24 of 40 items &middot; On site 00:42</p>
+            </div>
+            <div class="p-3 space-y-2">
+              <div class="flex items-center justify-between bg-white rounded-lg px-3 py-2 border border-slate-200"><span class="text-slate-500">A &middot; Safety Check</span><span class="text-emerald-600 font-bold">Passed</span></div>
+              <div class="flex items-center justify-between bg-white rounded-lg px-3 py-2 border border-slate-200"><span class="text-slate-500">B &middot; Access</span><span class="text-emerald-600 font-bold">4/4</span></div>
+              <div class="flex items-center justify-between bg-white rounded-lg px-3 py-2 border border-slate-200"><span class="text-slate-500">C &middot; Structure</span><span class="text-emerald-600 font-bold">4/4</span></div>
+              <div class="bg-white rounded-lg px-3 py-2 border-2 border-kesb-blue">
+                <p class="font-bold text-kesb-navy mb-2">D &middot; Power System</p>
+                <div class="flex items-center justify-between py-1"><span class="text-slate-600">Meter reading</span><span class="font-semibold">18,452 kWh</span></div>
+                <div class="flex items-center justify-between py-1"><span class="text-slate-600">Battery Bank 1</span><span class="font-bold text-red-600">46.2 V</span></div>
+                <div class="flex items-center justify-between py-1"><span class="text-slate-600">Genset fuel</span><span class="font-semibold">65 %</span></div>
+                <div class="flex gap-1 mt-2"><span class="flex-1 text-center rounded bg-emerald-100 text-emerald-700 py-1 font-semibold">Pass</span><span class="flex-1 text-center rounded bg-red-600 text-white py-1 font-semibold">Fail</span><span class="flex-1 text-center rounded bg-slate-100 text-slate-500 py-1 font-semibold">N/A</span></div>
+              </div>
+              <div class="flex items-center justify-between bg-white/60 rounded-lg px-3 py-2 border border-dashed border-slate-300"><span class="text-slate-400">E &middot; Shelter</span><span class="text-slate-400">Locked</span></div>
+            </div>
+          </div>
+        </div>
+        <!-- Phone 2: photo -->
+        <div class="phone mt-16">
+          <div class="phone-screen">
+            <div class="relative h-[62%]">
+              <img src="../assets/images/hero/hero-lattice.jpg" alt="" class="w-full h-full object-cover">
+              <div class="absolute bottom-0 left-0 right-0 bg-black/60 text-white px-3 py-2 text-[9px] leading-tight font-mono">
+                MLK-0231 &middot; 28/09/2026 14:32:07<br>2.2451&deg;N, 102.2873&deg;E &middot; Ahmad R.
+              </div>
+            </div>
+            <div class="p-3 space-y-2">
+              <p class="font-bold text-kesb-navy">C3 &middot; Earthing &amp; lightning rod</p>
+              <div class="flex gap-2"><span class="rounded bg-slate-200 text-[10px] px-2 py-1">Before</span><span class="rounded bg-kesb-blue text-white text-[10px] px-2 py-1">After</span></div>
+              <p class="text-slate-500">Earth cable re-terminated and secured.</p>
+              <div class="rounded-lg bg-kesb-blue text-white text-center py-2 font-semibold">Save &amp; Next</div>
+              <p class="text-[10px] text-center text-amber-600 font-semibold">Offline &middot; 3 items pending sync</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"></div>
+  </section>
+
+  <!-- 11. Dashboard -->
+  <section class="slide bg-kesb-page">
+    <div class="px-16 pt-14">
+      <p class="eyebrow mb-3">Management &amp; Client Visibility</p>
+      <h2 class="text-4xl font-bold text-kesb-navy mb-6">Every site, every visit, in one view</h2>
+      <div class="rounded-2xl bg-white border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-kesb-navy px-6 py-3 flex items-center justify-between">
+          <p class="text-white font-semibold text-sm">O&amp;M Control Dashboard &middot; September 2026</p>
+          <span class="text-xs text-white/50">Illustrative data</span>
+        </div>
+        <div class="p-6">
+          <div class="grid grid-cols-4 gap-4 mb-6">
+            <div class="rounded-xl bg-kesb-page p-4"><p class="text-xs text-slate-500 uppercase tracking-wider">Response within SLA</p><p class="text-3xl font-bold text-emerald-600">96%</p></div>
+            <div class="rounded-xl bg-kesb-page p-4"><p class="text-xs text-slate-500 uppercase tracking-wider">Avg. restore time</p><p class="text-3xl font-bold text-kesb-navy">3.4 h</p></div>
+            <div class="rounded-xl bg-kesb-page p-4"><p class="text-xs text-slate-500 uppercase tracking-wider">PM visits completed</p><p class="text-3xl font-bold text-kesb-navy">184 / 190</p></div>
+            <div class="rounded-xl bg-kesb-page p-4"><p class="text-xs text-slate-500 uppercase tracking-wider">Open defects</p><p class="text-3xl font-bold text-amber-500">12</p></div>
+          </div>
+          <table class="w-full text-sm">
+            <thead><tr class="text-left text-xs uppercase tracking-wider text-slate-400 border-b border-slate-200"><th class="py-2">Ticket</th><th>Site</th><th>Client</th><th>Type</th><th>Response</th><th>Status</th></tr></thead>
+            <tbody class="divide-y divide-slate-100">
+              <tr><td class="py-2.5 font-semibold text-kesb-navy">EM-0311</td><td>JHR-0114</td><td>Operator A</td><td><span class="text-red-600 font-semibold">Emergency</span></td><td>1 h 12 m</td><td><span class="rounded bg-emerald-100 text-emerald-700 px-2 py-0.5 text-xs font-semibold">Restored</span></td></tr>
+              <tr><td class="py-2.5 font-semibold text-kesb-navy">CT-0142</td><td>MLK-0231</td><td>Operator B</td><td><span class="text-indigo-600 font-semibold">Corrective</span></td><td>&mdash;</td><td><span class="rounded bg-amber-100 text-amber-700 px-2 py-0.5 text-xs font-semibold">Assigned</span></td></tr>
+              <tr><td class="py-2.5 font-semibold text-kesb-navy">PM-0918</td><td>MLK-0231</td><td>Operator B</td><td><span class="text-kesb-blue font-semibold">Preventive</span></td><td>On schedule</td><td><span class="rounded bg-blue-100 text-kesb-blue px-2 py-0.5 text-xs font-semibold">Pending review</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+      <div class="grid grid-cols-3 gap-4 mt-5 text-sm">
+        <p class="text-slate-600"><span class="font-bold text-kesb-navy">Site history:</span> every visit, defect and reading per site.</p>
+        <p class="text-slate-600"><span class="font-bold text-kesb-navy">Trends:</span> battery degradation, theft hotspots, fuel use.</p>
+        <p class="text-slate-600"><span class="font-bold text-kesb-navy">Client PDF:</span> generated on approval, ready to send.</p>
+      </div>
+    </div>
+    <div class="slide-footer"></div>
+  </section>
+
+  <!-- 12. Configurable templates -->
+  <section class="slide">
+    <div class="px-16 pt-16">
+      <p class="eyebrow mb-3">Flexibility</p>
+      <h2 class="text-4xl font-bold text-kesb-navy mb-3">One app, a template for every client</h2>
+      <p class="text-lg text-slate-600 mb-12 max-w-3xl">Each operator has its own maintenance format and SLA. Templates are configured, not coded &mdash; so KESB can onboard new contracts quickly.</p>
+      <div class="grid grid-cols-[1fr_auto_1fr] items-center gap-8">
+        <div class="space-y-3">
+          <div class="rounded-xl border border-slate-200 bg-kesb-page px-5 py-4 flex justify-between"><span class="font-semibold text-kesb-navy">Operator A &mdash; PM template</span><span class="text-sm text-slate-500">4 h SLA</span></div>
+          <div class="rounded-xl border border-slate-200 bg-kesb-page px-5 py-4 flex justify-between"><span class="font-semibold text-kesb-navy">Operator B &mdash; PM template</span><span class="text-sm text-slate-500">6 h SLA</span></div>
+          <div class="rounded-xl border border-slate-200 bg-kesb-page px-5 py-4 flex justify-between"><span class="font-semibold text-kesb-navy">State agency &mdash; audit format</span><span class="text-sm text-slate-500">Custom</span></div>
+          <div class="rounded-xl border border-slate-200 bg-kesb-page px-5 py-4 flex justify-between"><span class="font-semibold text-kesb-navy">KESB internal site audit</span><span class="text-sm text-slate-500">Standard</span></div>
+        </div>
+        <svg class="w-12 h-12 text-kesb-blue" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+        <div class="rounded-2xl bg-kesb-navy text-white p-8">
+          <p class="text-xl font-bold mb-5">Template builder</p>
+          <ul class="space-y-3 text-white/85">
+            <li>Add sections, items and answer types</li>
+            <li>Set thresholds and mandatory photos per client</li>
+            <li>Define SLA targets per contract</li>
+            <li>Version control &mdash; past reports keep their original template</li>
+            <li>Client-branded report layouts</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"></div>
+  </section>
+
+  <!-- 13. Roadmap -->
+  <section class="slide bg-kesb-page">
+    <div class="px-16 pt-16">
+      <p class="eyebrow mb-3">Delivery Roadmap</p>
+      <h2 class="text-4xl font-bold text-kesb-navy mb-12">Start small, prove value, then scale</h2>
+      <div class="grid grid-cols-3 gap-6">
+        <div class="bg-white rounded-2xl p-8 border-t-4 border-kesb-blue shadow-sm">
+          <p class="text-kesb-blue font-bold text-sm uppercase tracking-wider mb-2">Phase 1</p>
+          <h3 class="text-2xl font-bold text-kesb-navy mb-5">Foundation</h3>
+          <ul class="space-y-2.5 text-slate-600">
+            <li>Site register</li>
+            <li>Ticketing &amp; dispatch</li>
+            <li>GPS check-in</li>
+            <li>Configurable checklists</li>
+            <li>Photo evidence</li>
+            <li>PDF visit reports</li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-2xl p-8 border-t-4 border-indigo-500 shadow-sm">
+          <p class="text-indigo-500 font-bold text-sm uppercase tracking-wider mb-2">Phase 2</p>
+          <h3 class="text-2xl font-bold text-kesb-navy mb-5">Control</h3>
+          <ul class="space-y-2.5 text-slate-600">
+            <li>Offline sync</li>
+            <li>Supervisor approval flow</li>
+            <li>Auto follow-up tickets</li>
+            <li>SLA dashboard</li>
+            <li>Site history &amp; trends</li>
+          </ul>
+        </div>
+        <div class="bg-white rounded-2xl p-8 border-t-4 border-emerald-600 shadow-sm">
+          <p class="text-emerald-600 font-bold text-sm uppercase tracking-wider mb-2">Phase 3</p>
+          <h3 class="text-2xl font-bold text-kesb-navy mb-5">Scale</h3>
+          <ul class="space-y-2.5 text-slate-600">
+            <li>Client read-only portal</li>
+            <li>Technician certificate tracking</li>
+            <li>IoT alarms (door, battery, fuel)</li>
+            <li>Auto tickets from alarms</li>
+            <li>Integration with finance / invoicing</li>
+          </ul>
+        </div>
+      </div>
+      <p class="mt-8 text-slate-500 text-sm">Timeline and scope confirmed after a discovery workshop with the KESB O&amp;M team.</p>
+    </div>
+    <div class="slide-footer"></div>
+  </section>
+
+  <!-- 14. Benefits -->
+  <section class="slide dark bg-kesb-navy">
+    <img src="../assets/images/hero/hero-sunset.jpg" alt="" class="absolute inset-0 w-full h-full object-cover opacity-20">
+    <div class="relative px-16 pt-16">
+      <p class="eyebrow mb-3">The Outcome</p>
+      <h2 class="text-4xl font-bold text-white mb-12">What KESB gains</h2>
+      <div class="grid grid-cols-3 gap-6">
+        <div class="rounded-2xl p-7 bg-white/10 backdrop-blur border border-white/15"><h3 class="text-xl font-bold text-white mb-2">Faster response</h3><p class="text-white/75">One queue, instant dispatch, live status for every fault.</p></div>
+        <div class="rounded-2xl p-7 bg-white/10 backdrop-blur border border-white/15"><h3 class="text-xl font-bold text-white mb-2">Verified work</h3><p class="text-white/75">Geo-tagged, timestamped proof for every visit.</p></div>
+        <div class="rounded-2xl p-7 bg-white/10 backdrop-blur border border-white/15"><h3 class="text-xl font-bold text-white mb-2">Safer crews</h3><p class="text-white/75">Enforced safety gate and certificate checks before work at height.</p></div>
+        <div class="rounded-2xl p-7 bg-white/10 backdrop-blur border border-white/15"><h3 class="text-xl font-bold text-white mb-2">Faster payment</h3><p class="text-white/75">Client-ready reports on approval &mdash; less back-and-forth before invoicing.</p></div>
+        <div class="rounded-2xl p-7 bg-white/10 backdrop-blur border border-white/15"><h3 class="text-xl font-bold text-white mb-2">Fewer repeat visits</h3><p class="text-white/75">Defects caught and tracked before they become outages.</p></div>
+        <div class="rounded-2xl p-7 bg-white/10 backdrop-blur border border-white/15"><h3 class="text-xl font-bold text-white mb-2">Stronger renewals</h3><p class="text-white/75">Real SLA data to present to operators and in new tenders.</p></div>
+      </div>
+    </div>
+    <div class="slide-footer"></div>
+  </section>
+
+  <!-- 15. Next steps -->
+  <section class="slide">
+    <div class="grid grid-cols-[1fr_440px] h-full">
+      <div class="px-16 pt-16">
+        <p class="eyebrow mb-3">Next Steps</p>
+        <h2 class="text-4xl font-bold text-kesb-navy mb-10">Let's start with a pilot</h2>
+        <div class="space-y-5">
+          <div class="flex gap-5"><div class="w-12 h-12 shrink-0 rounded-full bg-kesb-blue text-white text-lg font-bold flex items-center justify-center">1</div><div><p class="font-bold text-kesb-navy text-lg">Discovery workshop</p><p class="text-slate-600">Site count, O&amp;M contracts, SLA terms, team size and current process.</p></div></div>
+          <div class="flex gap-5"><div class="w-12 h-12 shrink-0 rounded-full bg-kesb-blue text-white text-lg font-bold flex items-center justify-center">2</div><div><p class="font-bold text-kesb-navy text-lg">Collect current templates</p><p class="text-slate-600">Existing checklists, operator report formats and safety procedures.</p></div></div>
+          <div class="flex gap-5"><div class="w-12 h-12 shrink-0 rounded-full bg-kesb-blue text-white text-lg font-bold flex items-center justify-center">3</div><div><p class="font-bold text-kesb-navy text-lg">Pilot on selected sites</p><p class="text-slate-600">One region or one client contract, with a small field team.</p></div></div>
+          <div class="flex gap-5"><div class="w-12 h-12 shrink-0 rounded-full bg-emerald-600 text-white text-lg font-bold flex items-center justify-center">4</div><div><p class="font-bold text-kesb-navy text-lg">Review &amp; roll out</p><p class="text-slate-600">Measure response times and report turnaround, then expand to all sites.</p></div></div>
+        </div>
+      </div>
+      <div class="bg-kesb-navy text-white px-12 flex flex-col justify-center">
+        <p class="text-5xl font-extrabold mb-4">Thank you</p>
+        <p class="text-white/70 mb-10">We'd welcome the chance to walk your O&amp;M team through a live demo.</p>
+        <div class="space-y-2 text-white/85">
+          <p class="font-semibold text-white">[Your Name]</p>
+          <p>[Your Company Name]</p>
+          <p>[Phone]</p>
+          <p>[Email]</p>
+        </div>
+      </div>
+    </div>
+    <div class="slide-footer"></div>
+  </section>
+
+</div>
+</div>
+
+<div class="controls">
+  <button type="button" id="prev" aria-label="Previous slide">&larr;</button>
+  <span id="counter"></span>
+  <button type="button" id="next" aria-label="Next slide">&rarr;</button>
+  <button type="button" id="fs" aria-label="Fullscreen">Fullscreen</button>
+</div>
+
+<script>
+  (function () {
+    var deck = document.getElementById('deck');
+    var slides = Array.prototype.slice.call(deck.querySelectorAll('.slide'));
+    var counter = document.getElementById('counter');
+    var current = 0;
+
+    slides.forEach(function (slide, i) {
+      var footer = slide.querySelector('.slide-footer');
+      if (footer) footer.innerHTML = '<span>Digital O&amp;M Proposal &middot; Karya Ehsan Sdn Bhd</span><span>' + (i + 1) + ' / ' + slides.length + '</span>';
+    });
+
+    function fit() {
+      var scale = Math.min(window.innerWidth / 1280, window.innerHeight / 720);
+      deck.style.transform = 'scale(' + scale + ')';
+    }
+
+    function show(i) {
+      current = Math.max(0, Math.min(slides.length - 1, i));
+      slides.forEach(function (s, idx) { s.classList.toggle('active', idx === current); });
+      counter.textContent = (current + 1) + ' / ' + slides.length;
+      history.replaceState(null, '', '#' + (current + 1));
+    }
+
+    document.addEventListener('keydown', function (e) {
+      if (['ArrowRight', 'PageDown', ' ', 'Enter'].indexOf(e.key) > -1) { e.preventDefault(); show(current + 1); }
+      else if (['ArrowLeft', 'PageUp', 'Backspace'].indexOf(e.key) > -1) { e.preventDefault(); show(current - 1); }
+      else if (e.key === 'Home') show(0);
+      else if (e.key === 'End') show(slides.length - 1);
+      else if (e.key === 'f') toggleFullscreen();
+    });
+
+    function toggleFullscreen() {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+      else document.exitFullscreen();
+    }
+
+    document.getElementById('prev').addEventListener('click', function () { show(current - 1); });
+    document.getElementById('next').addEventListener('click', function () { show(current + 1); });
+    document.getElementById('fs').addEventListener('click', toggleFullscreen);
+    window.addEventListener('resize', fit);
+
+    fit();
+    show((parseInt(location.hash.slice(1), 10) || 1) - 1);
+  })();
+</script>
+</body>
+</html>
